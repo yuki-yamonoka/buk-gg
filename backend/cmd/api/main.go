@@ -9,6 +9,8 @@ import (
 	"github.com/fredrikved/buk-gg/backend/common"
 	"github.com/fredrikved/buk-gg/backend/database"
 	"github.com/fredrikved/buk-gg/backend/discord"
+	"github.com/fredrikved/buk-gg/backend/microsoft"
+	"github.com/fredrikved/buk-gg/backend/minecraft"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	"github.com/samber/lo"
@@ -269,6 +271,9 @@ func main() {
 
 	r.POST("discord/:code", h.discordHandler())
 	r.DELETE("discord/:id", h.deleteDiscordHandler())
+
+	mc := minecraft.NewHandlers(microsoft.New(config.Microsoft), store.Minecraft(), config.Minecraft)
+	mc.Register(r)
 
 	port := config.Port
 	if port == "" {

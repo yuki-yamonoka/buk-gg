@@ -1,6 +1,6 @@
 import { api } from "@/config";
 import Auth from "../auth";
-import { Config, Guild, Settings, User } from "./types";
+import { ApiResult, Config, Guild, LinkResponse, Settings, User } from "./types";
 export * from "./types"
 
 class API {
@@ -47,6 +47,32 @@ class API {
 
     public connectDiscord(token: string) {
         return this.post<Settings>("discord/" + token + "?redirectUri=" + encodeURI(window.location.origin + "/"), null)
+    }
+
+    // Like send, but keeps the HTTP status so errors can be shown.
+    private async sendResult<T>(path: string, options: RequestInit): Promise<ApiResult<T>> {
+        const token = await this._token();
+        if (token) {
+            options.headers = { ...options.headers, "Authorization": "Bearer " + token }
+        }
+        const r = await fetch(new URL(api.url + "/" + path), options)
+        const body = await r.json().catch(() => null)
+        if (r.ok) {
+            return { ok: true, data: body as T }
+        }
+        return { ok: false, error: body?.message ? body : { error: "http_" + r.status, message: "Something went wrong (" + r.status + ")" } }
+    }
+
+    public linkMinecraft(code: string, codeVerifier: string, redirectUri: string) {
+        return this.sendResult<LinkResponse>("minecraft/link", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code, codeVerifier, redirectUri }),
+        })
+    }
+
+    public unlinkMinecraft(xuid: string) {
+        return this.sendResult<Settings>("minecraft/link/" + encodeURIComponent(xuid), { method: "DELETE" })
     }
 
     public removeDiscord(id: string) {

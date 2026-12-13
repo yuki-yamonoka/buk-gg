@@ -1,0 +1,34 @@
+# BukWhitelist: proxy-level whitelist for the BUK network.
+# Players are allowed by UUID if they are in the buk.gg list (Microsoft account links),
+# the manual list, or the bypass list. Names are only for display.
+
+# false: log who would be kicked, but let everyone in (use this first, then switch on).
+enforce: false
+
+backend:
+  # buk.gg API base URL, e.g. https://api-XXXX.europe-north1.run.app
+  url: ""
+  # Proxy key (X-Proxy-Key). Leave empty here and set env BUKWL_API_KEY instead if you can.
+  # Never commit a real key.
+  api-key: ""
+  refresh-seconds: 60
+  timeout-seconds: 10
+  # Refuse an empty list from the backend while the cache still has players.
+  # Protects against a broken backend wiping the whitelist.
+  allow-empty-remote: false
+
+# Shown to players who are not whitelisted. & colour codes work. {uuid} and {name} are replaced.
+kick-message: "&cYou are not whitelisted on BUK.\n\n&fLink your Microsoft account at &bhttps://buk.gg/minecraft\n&7(works for both Java and Bedrock)"
+
+# Shown when the proxy has no whitelist data at all yet (no cache, backend unreachable).
+no-data-message: "&cThe whitelist is not available right now. Please try again in a few minutes."
+
+# If there is no data at all (first start, backend down, no cache): let players in?
+# false = only manual and bypass players get in until the first successful fetch.
+fail-open-without-data: false
+
+lookup:
+  mojang-url: "https://api.mojang.com/users/profiles/minecraft/"
+  geyser-xuid-url: "https://api.geysermc.org/v2/xbox/xuid/"
+  # Must match floodgate's username-prefix, used for display names of Bedrock adds.
+  floodgate-prefix: "."

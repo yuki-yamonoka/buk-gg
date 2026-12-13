@@ -20,6 +20,10 @@ export const completeLogin = async () => {
     if (!Auth.isAuthenticated().value) {
         return;
     }
+    // The Microsoft login comes back to /minecraft with its own code; not ours.
+    if (window.location.pathname.startsWith("/minecraft")) {
+        return;
+    }
 
     const search = window.location.search.replace("?", "");
     const hasAccessToken = search && search.includes("code");

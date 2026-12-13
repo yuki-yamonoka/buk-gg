@@ -71,6 +71,12 @@
                     >
                         Discord
                     </router-link>
+                    <router-link
+                        to="/minecraft"
+                        class="bg-green-700 rounded-lg p-2 hover:-translate-y-0.5 transition duration-100"
+                    >
+                        Minecraft
+                    </router-link>
                 </div>
                 <div v-if="settings !== null">
                     <router-view :settings="settings"></router-view>

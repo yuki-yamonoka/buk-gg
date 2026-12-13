@@ -10,3 +10,5 @@
 *.njsproj
 *.sln
 *.sw?
+# Java plugin build output
+bungee-whitelist/target/

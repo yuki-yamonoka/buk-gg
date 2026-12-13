@@ -12,6 +12,11 @@ export default [
                 component: () => import("@/pages/Discord.vue"),
             },
             {
+                name: "minecraft",
+                path: "minecraft",
+                component: () => import("@/pages/Minecraft.vue"),
+            },
+            {
                 name: "rules",
                 path: "rules",
                 component: () => import("@/pages/Rules.vue"),

@@ -1,0 +1,8 @@
+name: BukWhitelist
+main: gg.buk.whitelist.BukWhitelistPlugin
+version: ${project.version}
+author: BUK
+description: Proxy whitelist fed by buk.gg Microsoft account links (Java and Bedrock/Floodgate, by UUID).
+softDepends:
+  - floodgate
+  - LuckPerms
